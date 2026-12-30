@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUTECH Upcycle Hub — Trạm Tài nguyên Nhựa phi-PET & Mặc định Xanh</title>
+  <!-- Tùy chọn font tiếng Việt đẹp, có fallback system-ui để luôn chạy offline mượt mà -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-950: #0c351c;
+      --green-900: #14532d;
+      --green-800: #166534;
+      --green-600: #16a34a;
+      --green-500: #22c55e;
+      --green-100: #dcfce7;
+      --green-50: #f0fdf4;
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --text: #102317;
+      --muted: #4b6354;
+      --border: #d5e4d9;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --hutech: #005bac;
+      --hutech-bg: #eff6ff;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --shadow-sm: 0 2px 8px rgba(20, 83, 45, 0.06);
+      --shadow-md: 0 8px 24px rgba(20, 83, 45, 0.10);
+      --shadow-lg: 0 16px 40px rgba(20, 83, 45, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --nav-h: 64px;
+      --bottom-h: 68px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(var(--bottom-h) + 16px);
+      overflow-x: hidden;
+    }
+    @media (min-width: 960px) {
+      body { padding-bottom: 0; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img, svg { max-width: 100%; display: block; }
+
+    /* ===== TOP HEADER (DESKTOP + MOBILE BRAND) ===== */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-h);
+    }
+    .topbar-inner {
+      max-width: 1220px; margin: 0 auto; height: 100%;
+      padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer;
+    }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--green-900), var(--green-600));
+      display: grid; place-items: center; color: #fff; box-shadow: var(--shadow-sm);
+    }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title { font-size: 14px; font-weight: 800; color: var(--green-900); letter-spacing: 0.2px; white-space: nowrap; }
+    .brand-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-desktop { display: none; align-items: center; gap: 4px; }
+    @media (min-width: 960px) { .nav-desktop { display: flex; } }
+    .nav-link {
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      color: var(--muted); background: transparent; border: none; cursor: pointer;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .nav-link:hover { background: var(--green-50); color: var(--green-900); }
+    .nav-link.active { background: var(--green-900); color: #fff; box-shadow: var(--shadow-sm); }
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-qr-quick {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      background: var(--hutech-bg); color: var(--hutech); border: 1px solid #bfdbfe;
+      cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    }
+    .btn-qr-quick:hover { background: var(--hutech); color: #fff; }
+
+    /* ===== MOBILE BOTTOM TAB BAR ===== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+      height: var(--bottom-h); background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding: 4px 2px env(safe-area-inset-bottom, 4px);
+    }
+    @media (min-width: 960px) { .bottom-nav { display: none; } }
+    .bnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      border: none; background: transparent; color: var(--muted); font-size: 9.5px; font-weight: 600;
+      cursor: pointer; border-radius: 10px; padding: 4px 2px; transition: all 0.15s ease;
+    }
+    .bnav-btn svg { width: 20px; height: 20px; }
+    .bnav-btn.active { color: var(--green-900); background: var(--green-50); font-weight: 800; }
+
+    /* ===== MAIN LAYOUT & SECTIONS ===== */
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 16px 40px; }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CARDS & UTILITIES ===== */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .card-lg { padding: 24px; }
+    .grid { display: grid; gap: 16px; }
+    .g-2 { grid-template-columns: 1fr; }
+    .g-3 { grid-template-columns: 1fr; }
+    .g-4 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) {
+      .g-2 { grid-template-columns: repeat(2, 1fr); }
+      .g-3 { grid-template-columns: repeat(3, 1fr); }
+      .g-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .section-head { margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .section-kicker {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--green-800); background: var(--green-100); padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .section-title { font-size: clamp(20px, 3vw, 28px); font-weight: 800; color: var(--green-900); line-height: 1.2; }
+    .section-desc { font-size: 14px; color: var(--muted); max-width: 720px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+    }
+    .badge-green { background: var(--green-100); color: var(--green-900); }
+    .badge-red { background: var(--red-bg); color: var(--red-dark); border: 1px solid var(--red-border); }
+    .badge-hutech { background: var(--hutech-bg); color: var(--hutech); border: 1px solid #bfdbfe; }
+    .badge-amber { background: var(--amber-bg); color: #92400e; border: 1px solid #fde68a; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      border: none; cursor: pointer; transition: all 0.18s ease; text-align: center;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, var(--green-800), var(--green-600)); color: #fff; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { filter: brightness(1.06); box-shadow: var(--shadow-md); }
+    .btn-light { background: #fff; color: var(--green-900); border: 1.5px solid var(--border); }
+    .btn-light:hover { background: var(--green-50); border-color: var(--green-600); }
+    .btn-white { background: #fff; color: var(--green-900); box-shadow: var(--shadow-sm); }
+    .btn-white:hover { background: var(--green-50); }
+    .btn-outline-white { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.5); }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.22); }
+    .btn-hutech { background: var(--hutech); color: #fff; }
+    .btn-hutech:hover { filter: brightness(1.08); }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-sm { padding: 8px 12px; font-size: 12.5px; border-radius: 9px; }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(34, 197, 94, 0.35), transparent 45%),
+                  linear-gradient(135deg, var(--green-950) 0%, var(--green-900) 55%, var(--green-800) 100%);
+      color: #fff; border-radius: 24px; padding: 28px 22px; position: relative; overflow: hidden;
+      box-shadow: var(--shadow-lg); margin-bottom: 20px;
+    }
+    @media (min-width: 720px) { .hero { padding: 40px 36px; } }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.26);
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.4px; margin-bottom: 14px;
+    }
+    .hero-h1 { font-size: clamp(28px, 5vw, 46px); font-weight: 800; line-height: 1.08; letter-spacing: -0.5px; margin-bottom: 10px; }
+    .hero-slogan {
+      font-size: clamp(18px, 2.8vw, 26px); font-weight: 800; color: #86efac; margin-bottom: 12px;
+    }
+    .hero-sub { font-size: 14.5px; color: #e2f5e9; max-width: 760px; margin-bottom: 22px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .hero-kpis {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    }
+    @media (min-width: 720px) { .hero-kpis { grid-template-columns: repeat(4, 1fr); gap: 12px; } }
+    .hero-kpi {
+      background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20);
+      border-radius: 14px; padding: 14px; backdrop-filter: blur(6px);
+    }
+    .hero-kpi-val { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.15; }
+    .hero-kpi-lbl { font-size: 11.5px; color: #d1fae5; margin-top: 3px; }
+    .hero-note { font-size: 12px; color: #bbf7d0; margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* ===== MINI BARS ===== */
+    .bar-row { margin-bottom: 9px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
+    .bar-track { width: 100%; height: 9px; background: #e5eee8; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--green-800), var(--green-500)); transition: width 0.5s ease; }
+
+    /* ===== 4 STEPS ===== */
+    .step-card { position: relative; padding-top: 18px; }
+    .step-num {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--green-900); color: #fff;
+      font-weight: 800; font-size: 15px; display: grid; place-items: center; margin-bottom: 10px;
+    }
+    .step-title { font-size: 15px; font-weight: 800; color: var(--green-900); margin-bottom: 4px; }
+    .step-desc { font-size: 13px; color: var(--muted); }
+
+    /* ===== ALERT BOXES ===== */
+    .alert-red {
+      background: var(--red-bg); border: 2px solid var(--red); border-radius: var(--radius);
+      padding: 18px 20px; color: var(--red-dark);
+    }
+    .alert-red h3 { color: var(--red); font-size: 17px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .alert-red ul { list-style: none; display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; }
+    .alert-red li { display: flex; align-items: flex-start; gap: 8px; }
+
+    .banner-green {
+      background: linear-gradient(135deg, var(--green-900), var(--green-800));
+      color: #fff; border-radius: var(--radius); padding: 20px;
+    }
+
+    /* ===== FORM CONTROLS ===== */
+    .field { margin-bottom: 14px; }
+    .field label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .input {
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #fff; font-size: 14px; color: var(--text); transition: border 0.15s ease;
+    }
+    .input:focus { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(22,163,74,0.12); }
+
+    .slider-wrap { display: flex; align-items: center; gap: 10px; }
+    .slider-wrap input[type="range"] { flex: 1; accent-color: var(--green-600); height: 6px; cursor: pointer; }
+    .pm-btn {
+      width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--green-900); font-weight: 800; font-size: 16px;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .pm-btn:hover { background: var(--green-50); border-color: var(--green-600); }
+    .slider-val { min-width: 58px; text-align: center; font-weight: 800; color: var(--green-900); background: var(--green-50); padding: 4px 8px; border-radius: 8px; font-size: 13px; }
+
+    /* ===== TABS ===== */
+    .subtabs { display: flex; gap: 6px; background: #e6efe9; padding: 5px; border-radius: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .subtab {
+      flex: 1; min-width: 160px; padding: 10px 14px; border: none; border-radius: 9px;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .subtab.active { background: #fff; color: var(--green-900); box-shadow: var(--shadow-sm); }
+
+    /* ===== KPI CARDS ===== */
+    .kpi-card { border-left: 4px solid var(--green-600); }
+    .kpi-card.hutech { border-left-color: var(--hutech); }
+    .kpi-card.amber { border-left-color: var(--amber); }
+    .kpi-val { font-size: clamp(22px, 3vw, 30px); font-weight: 800; color: var(--green-900); line-height: 1.1; margin: 6px 0 4px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+    .kpi-sub { font-size: 12px; color: var(--green-800); font-weight: 600; }
+
+    /* ===== QUICK SORT CHIPS ===== */
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--text); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--green-600); background: var(--green-50); }
+    .chip.active { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+
+    /* ===== MAP SVG ===== */
+    .map-stage {
+      background: #eef5f0; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 12px; overflow: hidden;
+    }
+    .map-pin { cursor: pointer; transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; }
+    .map-pin:hover { transform: scale(1.16); }
+    .point-item {
+      padding: 12px; border: 1.5px solid var(--border); border-radius: 12px; background: #fff;
+      cursor: pointer; transition: all 0.15s ease; display: flex; gap: 10px; align-items: flex-start;
+    }
+    .point-item:hover, .point-item.selected { border-color: var(--green-600); background: var(--green-50); }
+    .point-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+
+    /* ===== TABLE ===== */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--green-50); color: var(--green-900); font-weight: 700; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ===== TIMELINE ===== */
+    .timeline { display: grid; gap: 12px; }
+    .tl-item {
+      display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: start;
+      padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: #fff;
+    }
+    .tl-week {
+      background: var(--green-900); color: #fff; border-radius: 10px; padding: 8px;
+      text-align: center; font-weight: 800; font-size: 12.5px;
+    }
+
+    /* ===== QR BOX ===== */
+    .qr-preview-box {
+      background: #fff; border: 2px dashed var(--green-600); border-radius: 18px;
+      padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    }
+    #qrCanvas, #modalQrCanvas {
+      border-radius: 10px; border: 1px solid var(--border); background: #fff;
+      max-width: 100%; height: auto; image-rendering: pixelated;
+    }
+
+    /* ===== TOAST & MODAL ===== */
+    .toast {
+      position: fixed; top: 76px; right: 16px; z-index: 100; max-width: 340px;
+      background: var(--green-900); color: #fff; padding: 12px 16px; border-radius: 12px;
+      box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 600;
+      display: none; animation: fadeIn 0.2s ease;
+    }
+    .toast.error { background: var(--red); }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(12, 53, 28, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 20px; padding: 24px; max-width: 440px; width: 100%;
+      box-shadow: var(--shadow-lg); position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 32px; height: 32px;
+      border-radius: 50%; border: 1px solid var(--border); background: #fff; cursor: pointer; font-weight: 800;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-950); color: #d1fae5; padding: 32px 16px; margin-top: 24px;
+    }
+    .footer-inner { max-width: 1220px; margin: 0 auto; display: grid; gap: 20px; }
+    @media (min-width: 720px) { .footer-inner { grid-template-columns: 1.4fr 1fr; } }
+
+    /* ===== PRINT DECAL MODE ===== */
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea {
+        position: fixed; inset: 0; background: #fff; padding: 30px;
+        display: flex !important; flex-direction: column; align-items: center; justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('home')" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+            <path d="M11 19h8.2a1.8 1.8 0 0 0 1.55-.89 1.78 1.78 0 0 0-.01-1.78L17.5 11"/>
+            <path d="M14.5 4.5 12 2 9.5 4.5"/><path d="M12 2v6.5"/>
+            <path d="m14 16 3 3-3 3"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">HUTECH UPCYCLE HUB</span>
+          <span class="brand-sub">Nhóm 01 – 25DTHC3 • Phát triển bền vững</span>
+        </div>
+      </div>
+
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <button class="nav-link active" data-tab="home" onclick="navigate('home')">Tổng quan</button>
+        <button class="nav-link" data-tab="calculator" onclick="navigate('calculator')">Dấu chân nhựa</button>
+        <button class="nav-link" data-tab="checkin" onclick="navigate('checkin')">Check-in QR</button>
+        <button class="nav-link" data-tab="map" onclick="navigate('map')">Bản đồ Trạm</button>
+        <button class="nav-link" data-tab="dashboard" onclick="navigate('dashboard')">Live Dashboard</button>
+        <button class="nav-link" data-tab="plan" onclick="navigate('plan')">Lộ trình & QR</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="btn-qr-quick" onclick="openQrModal()" title="Mở mã QR truy cập nhanh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3h-3M14 20h7"/>
+          </svg>
+          <span>Mã QR</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="container">
+
+    <!-- 1. TỔNG QUAN (#home) -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <div class="hero-tag">
+          <span style="width:8px;height:8px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
+          DỰ ÁN ĐỀ XUẤT • NHÓM 01 – LỚP 25DTHC3 • HUTECH
+        </div>
+        <h1 class="hero-h1">HUTECH UPCYCLE HUB</h1>
+        <div class="hero-slogan">“MÁY KHÔNG NHẬN, TỤI MÌNH NHẬN!”</div>
+        <p class="hero-sub">
+          Biến túi ni lông và ly nhựa PP sạch thành đồ dùng học đường • Kết hợp nhãn
+          <strong>“Không mặc định ống hút, muỗng – Cần thì cứ gọi!”</strong> tại quầy nước.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-white" onclick="navigate('checkin')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7"/></svg>
+            Check-in nộp nhựa (+Điểm xanh)
+          </button>
+          <button class="btn btn-outline-white" onclick="navigate('calculator')">
+            Tính dấu chân nhựa (15 giây)
+          </button>
+          <button class="btn btn-outline-white" onclick="navigate('qr')">
+            Lấy mã QR website
+          </button>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">01–02 Trạm</div>
+            <div class="hero-kpi-lbl">Trạm 2 tầng ráo nước</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">≥ 02 lô</div>
+            <div class="hero-kpi-lbl">Nhựa sạch bàn giao</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">&lt; 10%</div>
+            <div class="hero-kpi-lbl">Tỷ lệ tạp chất thùng</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">Giảm 20–30%</div>
+            <div class="hero-kpi-lbl">Ống hút, muỗng/100 đơn</div>
+          </div>
+        </div>
+        <div class="hero-note">
+          <span>💰 Dự toán vật tư 8 tuần: <strong>3.000.000 VNĐ</strong></span>
+          <span>•</span>
+          <span>⚡ Phần mềm Serverless (Web/QR/Sheets/Dashboard): <strong>0 VNĐ</strong></span>
+          <span>•</span>
+          <span>🎯 Đóng góp SDG 12, 14, 11, 13 & SDG 10</span>
+        </div>
+      </div>
+
+      <!-- Vì sao cần HUTECH Upcycle Hub -->
+      <div class="section-head" style="margin-top:26px;">
+        <div>
+          <span class="section-kicker">Cơ sở thực tiễn</span>
+          <h2 class="section-title">Vì sao cần HUTECH Upcycle Hub?</h2>
+        </div>
+        <span class="badge badge-hutech">HK1B 2026–2027 • Ngành CNTT</span>
+      </div>
+
+      <div class="grid g-3" style="margin-bottom:20px;">
+        <div class="card">
+          <span class="badge badge-green" style="margin-bottom:10px;">Thực trạng Toàn cầu & Việt Nam</span>
+          <ul style="list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--text);">
+            <li>• Toàn cầu sản xuất <strong>&gt;400 triệu tấn/năm</strong> (36–50% SUPs), chỉ tái chế <strong>9–10%</strong>, <strong>~11 triệu tấn/năm</strong> ra đại dương (UNEP, 2023, 2025).</li>
+            <li>• Việt Nam: <strong>62%</strong> mảnh rác khảo sát sông biển là SUPs; mất <strong>75%</strong> giá trị 4 nhựa chính (~<strong>2,2–2,9 tỷ USD/năm</strong>) (World Bank, 2021, 2022).</li>
+            <li style="background:var(--green-50);padding:8px 10px;border-radius:8px;font-size:12.5px;">
+              <strong>Phân tách phạm vi:</strong> Rác nhựa sinh hoạt 1,8 triệu tấn/năm (tái chế ~27%, Bộ NN&MT 2025) <strong>≠</strong> Toàn chuỗi 5,64 triệu tấn/năm (tái chế ~620.000 tấn ≈ 11%, Bộ NN&MT 2026).
+            </li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-hutech" style="margin-bottom:10px;">Khảo sát minh họa N = 108 (12/2026)</span>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Chọn mẫu thuận tiện (sinh viên & cư dân quanh HUTECH):</p>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Dùng SUPs thường xuyên</span><span>60,2% (65/108)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:60.2%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Biết rõ / Có biết tác hại</span><span>60,2% (65/108)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:60.2%;background:var(--hutech)"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span>Bỏ chung / Chưa phân loại</span><span>43,5% (47/108)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:43.5%;background:var(--amber)"></div></div>
+          </div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);font-size:12.5px;">
+            <strong>Top 3 sản phẩm dùng nhiều nhất:</strong><br/>
+            Túi ni lông <strong>35,2%</strong> (38) • Ly nhựa <strong>33,3%</strong> (36) • Ống hút <strong>33,3%</strong> (36)
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-amber" style="margin-bottom:10px;">Khoảng trống của máy RVM</span>
+          <p style="font-size:13.5px;margin-bottom:10px;">
+            Máy thu hồi tự động (RVM) thường <strong>chỉ nhận chai PET và lon nhôm</strong>, bỏ ngỏ nhóm nhựa phi-PET nhẹ chiếm tỷ lệ cao nhất là <strong>túi ni lông & ly nhựa PP</strong>.
+          </p>
+          <div style="background:var(--amber-bg);border:1px solid #fde68a;border-radius:10px;padding:12px;font-size:12.5px;color:#78350f;">
+            <strong>Dẫn chứng thực tế:</strong> Tại <em>UEH Recycle Day 2026</em> (>1.500 SV), bao bì nhựa & ni lông rất nhiều cái nhưng chỉ nặng vỏn vẹn <strong>12,8 kg</strong> trong gần <strong>4,3 tấn rác</strong>.
+            → Vì vậy dự án chọn <strong>đếm theo “số cái”</strong> qua QR thay vì cân kg!
+          </div>
+        </div>
+      </div>
+
+      <!-- Quy trình 4 bước -->
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Vận hành khép kín</span>
+          <h2 class="section-title">4 Bước tham gia tại Trạm Nhựa Sạch 2 tầng</h2>
+        </div>
+      </div>
+      <div class="grid g-4" style="margin-bottom:20px;">
+        <div class="card step-card">
+          <div class="step-num">1</div>
+          <div class="step-title">Làm sạch 10 giây</div>
+          <div class="step-desc">Đổ hết đá/nước → tráng sơ tại bồn rửa → để ráo túi ni lông và ly PP. Tránh bỏ nhầm theo biển đỏ (Cakanlar et al., 2025).</div>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">2</div>
+          <div class="step-title">QR đếm “cái”</div>
+          <div class="step-desc">Nộp tại trạm & quét QR nhập MSSV + mã PIN 4 số theo ca + ảnh chụp. Tối đa 2 lượt/ngày, 5 cái/lượt.</div>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">3</div>
+          <div class="step-title">Tách ẩm & Kho</div>
+          <div class="step-desc">Úp khay lưới tầng trên → hong khô 15–20 phút → đóng bao dứa khô → đối soát lệch &lt;5% lên Dashboard.</div>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">4</div>
+          <div class="step-title">Upcycling nhân văn</div>
+          <div class="step-desc">Giao <strong>Limloop</strong> (dệt túi tote/quai ly — tạo việc làm người khiếm thính, SDG 10) & <strong>Plastic People</strong> (tấm nội thất).</div>
+        </div>
+      </div>
+
+      <!-- Cảnh báo đỏ + Mặc định xanh -->
+      <div class="grid g-2" style="margin-bottom:20px;">
+        <div class="alert-red">
+          <h3>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            ĐỪNG BỎ NHẦM! (Chống Wishcycling)
+          </h3>
+          <ul>
+            <li><span>❌</span><span>Ly còn đá, trân châu hoặc nước ngọt thừa</span></li>
+            <li><span>❌</span><span>Hộp, bao bì dính dầu mỡ, nước sốt, tương ớt</span></li>
+            <li><span>❌</span><span>Khăn giấy đã dùng và thức ăn thừa</span></li>
+          </ul>
+          <p style="font-size:12px;margin-top:8px;font-weight:500;">(Theo Cakanlar et al., 2025: Biển cảnh báo rõ món KHÔNG được bỏ giúp giảm đáng kể tạp chất trong thùng tái chế.)</p>
+        </div>
+
+        <div class="banner-green">
+          <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:8px;">Mặc định Xanh tại quầy nước (He et al., 2023)</span>
+          <h3 style="font-size:20px;font-weight:800;margin-bottom:6px;">“Không mặc định ống hút, muỗng – Cần thì cứ gọi!”</h3>
+          <p style="font-size:13.5px;color:#d1fae5;margin-bottom:12px;">
+            Cất ống hút và muỗng nhựa vào hộp kín sau quầy, không ép quầy giảm giá sâu gây lỗ vốn. Mục tiêu giảm 20–30% nhựa phụ trợ trên mỗi 100 đơn bán ra.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;">
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">Luật BVMT 72/2020 (sửa đổi 2025, 2026)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">NĐ 08/2022 & 48/2026</span>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">NĐ 110/2026 (EPR)</span>
+            <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff;">NQ 139/2026 TP.HCM</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MÁY TÍNH DẤU CHÂN NHỰA & PHÂN LOẠI (#calculator) -->
+    <section id="sec-calculator" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Công cụ 15 giây</span>
+          <h2 class="section-title">Máy tính Dấu chân nhựa & Cẩm nang Chống Wishcycling</h2>
+          <p class="section-desc">Ước tính nhanh lượng nhựa dùng một lần thải ra mỗi năm và tra cứu ngay món rác bạn cầm trên tay nên bỏ vào đâu.</p>
+        </div>
+      </div>
+
+      <div class="grid g-2" style="margin-bottom:20px;">
+        <!-- Inputs -->
+        <div class="card card-lg">
+          <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:14px;">1. Nhập mức sử dụng trung bình mỗi tuần</h3>
+
+          <div class="field">
+            <label><span>🥤 Ly nhựa đồ uống / tuần</span><span style="font-size:11px;color:var(--muted);">~12g/ly</span></label>
+            <div class="slider-wrap">
+              <button class="pm-btn" onclick="stepSlider('sCup',-1)">−</button>
+              <input id="sCup" type="range" min="0" max="21" value="5" oninput="updateCalc()" />
+              <button class="pm-btn" onclick="stepSlider('sCup',1)">+</button>
+              <span class="slider-val" id="vCup">5 ly</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span>🛍️ Túi ni lông mua lẻ / tuần</span><span style="font-size:11px;color:var(--muted);">~5g/túi</span></label>
+            <div class="slider-wrap">
+              <button class="pm-btn" onclick="stepSlider('sBag',-1)">−</button>
+              <input id="sBag" type="range" min="0" max="30" value="7" oninput="updateCalc()" />
+              <button class="pm-btn" onclick="stepSlider('sBag',1)">+</button>
+              <span class="slider-val" id="vBag">7 túi</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span>🥢 Ống hút & muỗng nhựa / tuần</span><span style="font-size:11px;color:var(--muted);">~2g/cái</span></label>
+            <div class="slider-wrap">
+              <button class="pm-btn" onclick="stepSlider('sStraw',-1)">−</button>
+              <input id="sStraw" type="range" min="0" max="25" value="6" oninput="updateCalc()" />
+              <button class="pm-btn" onclick="stepSlider('sStraw',1)">+</button>
+              <span class="slider-val" id="vStraw">6 cái</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span>🍱 Hộp xốp / hộp cơm nhựa mang đi / tuần</span><span style="font-size:11px;color:var(--muted);">~10g/hộp</span></label>
+            <div class="slider-wrap">
+              <button class="pm-btn" onclick="stepSlider('sBox',-1)">−</button>
+              <input id="sBox" type="range" min="0" max="15" value="3" oninput="updateCalc()" />
+              <button class="pm-btn" onclick="stepSlider('sBox',1)">+</button>
+              <span class="slider-val" id="vBox">3 hộp</span>
+            </div>
+          </div>
+
+          <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">
+            *Chú thích: Hệ số khối lượng (ly 12g, túi 5g, ống hút/muỗng 2g, hộp xốp 10g) là số ước lượng minh họa phục vụ giáo dục hành vi sinh viên.
+          </p>
+        </div>
+
+        <!-- Results -->
+        <div class="card card-lg" style="background:linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="font-size:16px;font-weight:800;color:var(--green-900);">2. Kết quả Dấu chân nhựa cá nhân</h3>
+            <span id="calcBadge" class="badge badge-amber">Trung bình</span>
+          </div>
+
+          <div class="grid g-2" style="gap:10px;margin-bottom:14px;">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);font-weight:700;">TỔNG MÓN NHỰA / NĂM</div>
+              <div id="resItems" style="font-size:26px;font-weight:800;color:var(--green-900);">1.092 món</div>
+            </div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px;">
+              <div style="font-size:11px;color:var(--muted);font-weight:700;">KHỐI LƯỢNG ƯỚC TÍNH</div>
+              <div id="resKg" style="font-size:26px;font-weight:800;color:var(--hutech);">7,1 kg/năm</div>
+            </div>
+          </div>
+
+          <div style="background:#fff;border:1.5px solid var(--green-600);border-radius:12px;padding:14px;margin-bottom:14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--green-800);">💰 Tiết kiệm nếu dùng bình & túi vải cá nhân</div>
+            <div id="resSave" style="font-size:22px;font-weight:800;color:var(--green-900);margin:2px 0;">~145.000 VNĐ / tháng</div>
+            <div style="font-size:12px;color:var(--muted);">Sinh viên thường tiết kiệm 100.000–180.000 VNĐ/tháng khi lấy nước tại máy lọc trường & từ chối nhựa thừa.</div>
+          </div>
+
+          <div class="bar-row" style="margin-bottom:14px;">
+            <div class="bar-meta"><span>Mức độ phát thải nhựa so với ngưỡng Xanh</span><span id="resPct">55%</span></div>
+            <div class="bar-track" style="height:11px;"><div id="resBar" class="bar-fill" style="width:55%;"></div></div>
+          </div>
+
+          <div style="font-size:13px;margin-bottom:14px;">
+            <strong>Quy tắc 2 phút chuẩn bị trước giờ lên lớp:</strong>
+            <ul style="margin:6px 0 0 18px;color:var(--muted);display:grid;gap:4px;">
+              <li>Tráng sẵn bình nước cá nhân cạnh chìa khóa từ tối hôm trước.</li>
+              <li>Để cố định 1 túi vải gấp gọn trong ngăn ba lô / cốp xe.</li>
+              <li>Tích chọn “Không lấy dụng cụ nhựa” khi đặt đồ ăn online.</li>
+            </ul>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;" onclick="navigate('map')">
+            Xem vị trí máy lọc nước gần nhất →
+          </button>
+        </div>
+      </div>
+
+      <!-- Tra cứu nhanh chống Wishcycling -->
+      <div class="card card-lg" style="margin-bottom:20px;">
+        <h3 style="font-size:17px;font-weight:800;color:var(--green-900);margin-bottom:6px;">🔍 Tra cứu nhanh: “Món này bỏ vào đâu?”</h3>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Bấm chọn một món đồ để kiểm tra ngay quy tắc phân loại:</p>
+        <div class="chip-group" id="sortChips"></div>
+        <div id="sortAnswer" style="border-radius:12px;padding:14px 16px;border:1.5px solid var(--border);background:var(--green-50);font-size:13.5px;"></div>
+      </div>
+
+      <!-- 2 cột Xanh / Đỏ -->
+      <div class="grid g-2">
+        <div class="card" style="border:2px solid var(--green-600);background:var(--green-50);">
+          <h3 style="color:var(--green-900);font-size:16px;font-weight:800;margin-bottom:10px;">✅ CỘT XANH — ĐƯỢC BỎ VÀO TRẠM</h3>
+          <ul style="list-style:none;display:grid;gap:8px;font-size:13.5px;">
+            <li>• <strong>Túi ni lông sạch, khô</strong> (túi mua sắm, túi gói hàng khô không dính dầu mỡ).</li>
+            <li>• <strong>Ly nhựa PP (số 5) đã tráng sạch, ráo nước</strong> tại bồn rửa tay.</li>
+          </ul>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--green-600);font-size:12.5px;color:var(--green-900);">
+            <strong>3 bước làm sạch 10 giây:</strong> (1) Đổ hết → (2) Tráng sơ → (3) Để ráo trên khay lưới tầng trên.
+          </div>
+        </div>
+        <div class="alert-red">
+          <h3>❌ CỘT ĐỎ — CẤM BỎ NHẦM VÀO TRẠM</h3>
+          <ul>
+            <li><span>•</span><span><strong>Ly còn đá, trân châu hoặc nước</strong></span></li>
+            <li><span>•</span><span><strong>Hộp, bao bì dính dầu mỡ, nước sốt</strong></span></li>
+            <li><span>•</span><span><strong>Khăn giấy và thức ăn thừa</strong></span></li>
+            <li><span>•</span><span><strong>Chai nhựa PET & lon nhôm</strong> → Bỏ sang <strong>máy RVM</strong> sẵn có của trường!</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHECK-IN QR (#checkin) -->
+    <section id="sec-checkin" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Chống gian lận 3 lớp • Lưu localStorage</span>
+          <h2 class="section-title">Check-in QR nộp nhựa sạch (Đếm theo “số cái”)</h2>
+          <p class="section-desc">Hệ thống mô phỏng Google Forms + Apps Script + Sheets: tích điểm xanh theo từng cái túi ni lông / ly PP sạch.</p>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" id="stBtnA" onclick="switchCheckinTab('A')">A. Sinh viên nộp nhựa sạch (+Điểm)</button>
+        <button class="subtab" id="stBtnB" onclick="switchCheckinTab('B')">B. Chủ quầy ghi nhận ống hút/muỗng</button>
+      </div>
+
+      <!-- Sub-tab A -->
+      <div id="checkinTabA">
+        <!-- Góc CTV thu gọn/mở rộng -->
+        <div class="card" style="margin-bottom:16px;background:var(--hutech-bg);border-color:#bfdbfe;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:var(--hutech);font-size:13.5px;">🔑 Góc Cộng tác viên (CTV trực trạm) — Demo Anti-cheat Lớp 1</strong>
+              <p style="font-size:12px;color:var(--muted);">Mã PIN 4 số tự đổi theo ca để chống quét khống từ xa.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:12px;color:var(--muted);">PIN hiện tại:</span>
+              <span id="ctvPinDisplay" style="font-size:20px;font-weight:800;letter-spacing:3px;color:var(--hutech);background:#fff;padding:4px 12px;border-radius:8px;border:1.5px solid #93c5fd;">4829</span>
+              <button class="btn btn-hutech btn-sm" onclick="rotatePin()">Đổi PIN ca mới</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g-2">
+          <!-- Form -->
+          <div class="card card-lg">
+            <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:12px;">Phiếu Check-in nộp nhựa tại Trạm</h3>
+            <form id="checkinForm" onsubmit="submitCheckin(event)">
+              <div class="grid g-2" style="gap:10px;">
+                <div class="field">
+                  <label for="inMssv">MSSV (8–11 chữ số)</label>
+                  <input id="inMssv" class="input" type="text" placeholder="VD: 25800601122" value="25800601122" required />
+                </div>
+                <div class="field">
+                  <label for="inPin">Mã PIN ca trực (4 số)</label>
+                  <input id="inPin" class="input" type="text" maxlength="4" placeholder="Nhập PIN" required />
+                </div>
+              </div>
+
+              <div class="grid g-2" style="gap:10px;">
+                <div class="field">
+                  <label for="inBags">Số túi ni lông sạch (0–5)</label>
+                  <input id="inBags" class="input" type="number" min="0" max="5" value="3" />
+                </div>
+                <div class="field">
+                  <label for="inCups">Số ly nhựa PP ráo (0–5)</label>
+                  <input id="inCups" class="input" type="number" min="0" max="5" value="2" />
+                </div>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin:-6px 0 12px;">Giới hạn Anti-cheat Lớp 2: Tổng <strong>1–5 cái/lượt</strong> và tối đa <strong>2 lượt/ngày/MSSV</strong>.</p>
+
+              <div class="field">
+                <label>Ảnh chụp thực tế tại miệng trạm (bắt buộc)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input id="inPhoto" type="file" accept="image/*" style="font-size:12.5px;max-width:220px;" onchange="previewPhoto(event)" />
+                  <button type="button" class="btn btn-light btn-sm" onclick="useDemoPhoto()">Dùng ảnh mẫu tại trạm (Demo)</button>
+                </div>
+                <div id="photoPreviewWrap" style="margin-top:8px;display:none;align-items:center;gap:10px;background:var(--green-50);padding:8px;border-radius:10px;border:1px solid var(--border);">
+                  <img id="photoPreview" alt="Xem trước ảnh trạm" style="width:54px;height:54px;object-fit:cover;border-radius:8px;" />
+                  <span id="photoName" style="font-size:12px;font-weight:600;color:var(--green-900);">Đã gắn ảnh xác thực</span>
+                </div>
+              </div>
+
+              <div class="field" style="background:var(--green-50);padding:10px;border-radius:10px;border:1px solid var(--border);">
+                <label style="margin:0;justify-content:flex-start;gap:8px;cursor:pointer;font-weight:600;font-size:12.5px;">
+                  <input id="inConfirm" type="checkbox" style="width:16px;height:16px;accent-color:var(--green-600);" />
+                  Tôi xác nhận đã tráng sạch, không còn đá/nước sốt và đã đặt lên khay lưới tầng trên.
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">
+                Gửi xác nhận & Cộng điểm xanh
+              </button>
+            </form>
+            <div id="checkinMsg" style="margin-top:12px;font-size:13px;font-weight:600;"></div>
+          </div>
+
+          <!-- Ví điểm xanh -->
+          <div class="card card-lg">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3 style="font-size:16px;font-weight:800;color:var(--green-900);">Ví Điểm Xanh Cá Nhân</h3>
+              <span class="badge badge-green">+1 điểm / cái sạch</span>
+            </div>
+            <div style="background:linear-gradient(135deg,var(--green-900),var(--green-600));color:#fff;border-radius:14px;padding:18px;margin-bottom:14px;">
+              <div style="font-size:12px;opacity:0.85;">Tổng điểm tích lũy hiện tại</div>
+              <div id="walletPoints" style="font-size:34px;font-weight:800;line-height:1.1;margin:4px 0;">12 điểm</div>
+              <div id="walletMeta" style="font-size:12px;opacity:0.9;">Đã đóng góp 12 cái nhựa phi-PET sạch</div>
+            </div>
+
+            <h4 style="font-size:13px;font-weight:800;color:var(--text);margin-bottom:8px;">Tiến độ đổi quà Upcycling (Limloop)</h4>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Quai ly vải-nhựa Limloop</span><span id="rw1Txt">12/15 điểm</span></div>
+              <div class="bar-track"><div id="rw1Bar" class="bar-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Túi tote Limloop</span><span id="rw2Txt">12/40 điểm</span></div>
+              <div class="bar-track"><div id="rw2Bar" class="bar-fill" style="width:30%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Minh chứng hoạt động cộng đồng</span><span id="rw3Txt">12/50 điểm</span></div>
+              <div class="bar-track"><div id="rw3Bar" class="bar-fill" style="width:24%;"></div></div>
+            </div>
+
+            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--muted);">
+              <strong>Lớp 3 (Đối soát cuối tuần):</strong> Chênh lệch giữa Google Sheets và kiểm đếm bao lưu kho hiện là <strong style="color:var(--green-800);">2,1%</strong> (hợp lệ &lt;5%).
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab B: Chủ quầy -->
+      <div id="checkinTabB" style="display:none;">
+        <div class="card card-lg" style="max-width:680px;">
+          <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:6px;">Chủ quầy đồ uống ghi nhận nhanh</h3>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">
+            Theo dõi hiệu quả nhãn <strong>“Không mặc định ống hút, muỗng – Cần thì cứ gọi!”</strong>. Mức nền Tuần 1 (Baseline giả lập): <strong>92 ống hút-muỗng / 100 đơn</strong>.
+          </p>
+          <form onsubmit="submitVendorLog(event)">
+            <div class="grid g-3" style="gap:10px;">
+              <div class="field">
+                <label for="vWeek">Tuần khảo sát</label>
+                <select id="vWeek" class="input">
+                  <option value="Tuần 4">Tuần 4</option>
+                  <option value="Tuần 5">Tuần 5</option>
+                  <option value="Tuần 6">Tuần 6</option>
+                  <option value="Tuần 7" selected>Tuần 7</option>
+                  <option value="Tuần 8">Tuần 8</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="vOrders">Tổng đơn đồ uống</label>
+                <input id="vOrders" class="input" type="number" min="10" value="150" required />
+              </div>
+              <div class="field">
+                <label for="vStraws">Ống hút/muỗng xuất kho</label>
+                <input id="vStraws" class="input" type="number" min="0" value="100" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Tính % giảm & Cập nhật Dashboard</button>
+          </form>
+          <div id="vendorResult" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BẢN ĐỒ TRẠM (#map) -->
+    <section id="sec-map" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Sơ đồ khuôn viên thí điểm minh họa</span>
+          <h2 class="section-title">Bản đồ số Trạm Nhựa Sạch & Máy lọc nước</h2>
+          <p class="section-desc">Minh họa tương tác mặt bằng Tòa nhà B – Cơ sở HUTECH (định hướng tích hợp Leaflet.js + OpenStreetMap khi triển khai thực tế).</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:14px;">
+        <div class="chip-group" id="mapFloorBtns" style="margin:0;">
+          <button class="chip active" onclick="setFloor('T0', this)">Tầng trệt</button>
+          <button class="chip" onclick="setFloor('T2', this)">Tầng 2</button>
+          <button class="chip" onclick="setFloor('T5', this)">Tầng 5</button>
+        </div>
+        <select id="mapFilter" class="input" style="width:auto;min-width:220px;padding:8px 12px;" onchange="renderMap()">
+          <option value="all">Lọc: Tất cả điểm</option>
+          <option value="hub">Trạm Nhựa Sạch 2 tầng</option>
+          <option value="water">Máy lọc nước miễn phí</option>
+          <option value="sink">Bồn rửa tráng ly</option>
+          <option value="vendor">Quầy đồ uống Mặc định Xanh</option>
+          <option value="rvm">Điểm thu chai PET (RVM)</option>
+        </select>
+      </div>
+
+      <div class="grid g-2">
+        <div class="map-stage">
+          <svg id="campusSvg" viewBox="0 0 600 380" style="width:100%;height:auto;background:#f8fbf9;border-radius:12px;">
+            <!-- Khung mặt bằng -->
+            <rect x="20" y="20" width="560" height="340" rx="16" fill="#eef5f0" stroke="#c3dac9" stroke-width="2"/>
+            <!-- Hành lang -->
+            <rect x="40" y="155" width="520" height="70" rx="8" fill="#ffffff" stroke="#d5e4d9" stroke-dasharray="6 4"/>
+            <text x="300" y="195" text-anchor="middle" fill="#6b8575" font-size="13" font-weight="700" id="svgFloorTitle">HÀNH LANG CHÍNH — TẦNG TRỆT TÒA B</text>
+            <!-- Phòng học / Căng tin -->
+            <rect x="40" y="40" width="160" height="95" rx="10" fill="#e1efe5" stroke="#c3dac9"/>
+            <text x="120" y="92" text-anchor="middle" fill="#355e43" font-size="12" font-weight="700">Khu A / Căng tin</text>
+            <rect x="220" y="40" width="160" height="95" rx="10" fill="#e1efe5" stroke="#c3dac9"/>
+            <text x="300" y="92" text-anchor="middle" fill="#355e43" font-size="12" font-weight="700">Sảnh thang máy</text>
+            <rect x="400" y="40" width="160" height="95" rx="10" fill="#e1efe5" stroke="#c3dac9"/>
+            <text x="480" y="92" text-anchor="middle" fill="#355e43" font-size="12" font-weight="700">Khu vệ sinh / Bồn rửa</text>
+            <rect x="40" y="245" width="250" height="95" rx="10" fill="#e1efe5" stroke="#c3dac9"/>
+            <text x="165" y="297" text-anchor="middle" fill="#355e43" font-size="12" font-weight="700">Phòng học / Giảng đường</text>
+            <rect x="310" y="245" width="250" height="95" rx="10" fill="#e1efe5" stroke="#c3dac9"/>
+            <text x="435" y="297" text-anchor="middle" fill="#355e43" font-size="12" font-weight="700">Không gian sinh hoạt SV</text>
+            <g id="mapMarkers"></g>
+          </svg>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:11.5px;color:var(--muted);">
+            <span><b style="color:#16a34a;">●</b> Trạm Nhựa Sạch</span>
+            <span><b style="color:#0284c7;">●</b> Máy lọc nước</span>
+            <span><b style="color:#0ea5e9;">●</b> Bồn rửa tráng ly</span>
+            <span><b style="color:#d97706;">●</b> Quầy Mặc định Xanh</span>
+            <span><b style="color:#005bac;">●</b> RVM (Chai PET/lon)</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div id="mapDetailCard" class="card" style="border-left:4px solid var(--green-600);">
+            <p style="font-size:13px;color:var(--muted);">Bấm vào một điểm trên sơ đồ hoặc danh sách bên dưới để xem chi tiết.</p>
+          </div>
+          <div id="mapList" style="display:grid;gap:8px;max-height:280px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LIVE DASHBOARD (#dashboard) -->
+    <section id="sec-dashboard" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Mô phỏng Looker Studio • Realtime</span>
+          <h2 class="section-title">Live Dashboard — Dự án HUTECH Upcycle Hub</h2>
+          <p class="section-desc">Nguồn đồng bộ mô phỏng: Google Sheets + Apps Script → Dashboard. Hiển thị dữ liệu giả lập thí điểm 8 tuần + dữ liệu bạn vừa Check-in.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-light btn-sm" onclick="exportCsv()">📥 Xuất CSV</button>
+          <button class="btn btn-light btn-sm" onclick="resetDemoData()">↺ Đặt lại dữ liệu mẫu</button>
+        </div>
+      </div>
+
+      <!-- 4 KPI -->
+      <div class="grid g-4" style="margin-bottom:18px;">
+        <div class="card kpi-card">
+          <div class="kpi-label">Tổng túi & ly PP sạch</div>
+          <div class="kpi-val" id="kpiTotal">1.420 cái</div>
+          <div class="kpi-sub">✓ Đã kiểm đếm & phơi khô</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label">Tỷ lệ tạp chất thùng</div>
+          <div class="kpi-val">6,4%</div>
+          <div class="kpi-sub">✓ Đạt mục tiêu (&lt; 10%)</div>
+        </div>
+        <div class="card kpi-card hutech">
+          <div class="kpi-label">Ống hút, muỗng / 100 đơn</div>
+          <div class="kpi-val" id="kpiStraw">-26,5%</div>
+          <div class="kpi-sub" id="kpiStrawSub">✓ Đạt mục tiêu (-20% đến -30%)</div>
+        </div>
+        <div class="card kpi-card amber">
+          <div class="kpi-label">Lô nhựa sạch lưu kho</div>
+          <div class="kpi-val">02 lô</div>
+          <div class="kpi-sub">→ Đủ chuẩn giao Limloop & Plastic People</div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid g-2" style="margin-bottom:18px;">
+        <div class="card">
+          <h3 style="font-size:15px;font-weight:800;color:var(--green-900);margin-bottom:10px;">Số lượng túi ni lông & ly PP sạch theo tuần (cái)</h3>
+          <div id="barChartWrap"></div>
+        </div>
+        <div class="card">
+          <h3 style="font-size:15px;font-weight:800;color:var(--green-900);margin-bottom:12px;">Cơ cấu vật liệu thu hồi & Kiểm soát tạp chất</h3>
+          <div id="ratioChartWrap"></div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);">
+            <div class="bar-meta"><span>Tỷ lệ tạp chất (Ngưỡng an toàn &lt; 10%)</span><span style="color:var(--green-800);font-weight:800;">6,4%</span></div>
+            <div class="bar-track" style="height:12px;position:relative;">
+              <div class="bar-fill" style="width:32%;background:var(--green-600);"></div>
+            </div>
+            <p style="font-size:11.5px;color:var(--muted);margin-top:6px;">Chênh lệch đối soát vật lý cuối tuần: <strong>2,1%</strong> (hợp lệ &lt; 5%).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logs -->
+      <div class="grid g-4" style="margin-bottom:18px;">
+        <div class="card" style="background:var(--green-50);">
+          <strong style="color:var(--green-900);font-size:13px;">✓ Đối soát vật lý</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Lệch giữa Google Sheets và kiểm đếm bao chỉ 2,1% (&lt;5% hợp lệ).</p>
+        </div>
+        <div class="card" style="background:var(--amber-bg);">
+          <strong style="color:#92400e;font-size:13px;">⚑ Bộ lọc Anti-cheat QR</strong>
+          <p style="font-size:12px;color:#78350f;margin-top:4px;">Đã tự động chặn <strong id="blockedCount">04 lượt</strong> sai PIN, thiếu ảnh hoặc vượt giới hạn.</p>
+        </div>
+        <div class="card" style="background:var(--green-50);">
+          <strong style="color:var(--green-900);font-size:13px;">✓ Kiểm định làm khô</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">100% hong khô khay lưới tầng trên trước khi xếp vào bao dứa thoáng khí.</p>
+        </div>
+        <div class="card" style="background:var(--hutech-bg);">
+          <strong style="color:var(--hutech);font-size:13px;">→ Đối tác Upcycling</strong>
+          <p style="font-size:12px;color:var(--muted);margin-top:4px;">Đủ 02 lô phi-PET sạch sẵn sàng giao Limloop & Plastic People.</p>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="card">
+        <h3 style="font-size:15px;font-weight:800;color:var(--green-900);margin-bottom:10px;">Bảng dữ liệu Check-in gần đây</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian</th><th>MSSV</th><th>Túi sạch</th><th>Ly PP</th><th>Tổng cái</th><th>Điểm xanh</th><th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="checkinTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LỘ TRÌNH, DỰ TOÁN & MÃ QR (#plan / #qr) -->
+    <section id="sec-plan" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">Triển khai thực tế & QR quét thật</span>
+          <h2 class="section-title">Lộ trình 8 tuần, Dự toán 3 triệu & Công cụ Mã QR</h2>
+        </div>
+      </div>
+
+      <!-- QR Generator -->
+      <div id="qrAnchor" class="card card-lg" style="margin-bottom:20px;border:2px solid var(--green-600);background:linear-gradient(180deg,#f0fdf4 0%,#ffffff 100%);">
+        <div class="grid g-2" style="align-items:center;">
+          <div>
+            <span class="badge badge-green" style="margin-bottom:8px;">QR chuẩn ISO/IEC 18004 • Chạy 100% Offline</span>
+            <h3 style="font-size:20px;font-weight:800;color:var(--green-900);margin-bottom:6px;">Tạo Mã QR dẫn thẳng vào Website / Từng tính năng</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+              Mã QR được sinh bằng thuật toán JS thuần nội tuyến (Version 1–10), quét được thật bằng camera điện thoại để dán tại Trạm Nhựa Sạch và bàn căng tin.
+            </p>
+            <div class="field">
+              <label for="qrUrlInput">Đường dẫn URL đích</label>
+              <input id="qrUrlInput" class="input" type="text" oninput="renderMainQr()" />
+            </div>
+            <div class="chip-group" style="margin-bottom:14px;">
+              <button class="chip" onclick="setQrTarget('#home')">Trang chủ</button>
+              <button class="chip" onclick="setQrTarget('#calculator')">Máy tính dấu chân</button>
+              <button class="chip" onclick="setQrTarget('#checkin')">Check-in nộp nhựa</button>
+              <button class="chip" onclick="setQrTarget('#dashboard')">Live Dashboard</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-primary btn-sm" onclick="downloadQrPng('qrCanvas')">⬇ Tải mã QR (PNG)</button>
+              <button class="btn btn-light btn-sm" onclick="copyQrUrl()">📋 Sao chép link</button>
+              <button class="btn btn-hutech btn-sm" onclick="printDecal()">🖨 In nhãn dán trạm</button>
+            </div>
+          </div>
+
+          <div class="qr-preview-box">
+            <canvas id="qrCanvas" width="240" height="240"></canvas>
+            <div style="font-size:12px;font-weight:700;color:var(--green-900);">Quét QR 15 giây — HUTECH Upcycle Hub</div>
+            <div id="qrUrlLabel" style="font-size:11px;color:var(--muted);word-break:break-all;max-width:260px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline 8 tuần -->
+      <div class="card card-lg" style="margin-bottom:20px;">
+        <h3 style="font-size:17px;font-weight:800;color:var(--green-900);margin-bottom:12px;">📅 Lộ trình thí điểm 8 tuần (Bảng 3.6)</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-week">Tuần 1</div><div><strong>Khảo sát nền & Chuẩn bị số:</strong> Đo số lượng ống hút/muỗng/100 đơn tại quầy; xác nhận tiêu chuẩn nhận nhựa với Limloop & Plastic People; hoàn thiện Web/QR/Dashboard 0đ.</div></div>
+          <div class="tl-item"><div class="tl-week">Tuần 2</div><div><strong>Lắp đặt & Phát động:</strong> Đặt 01–02 Trạm Nhựa Sạch gần bồn rửa; dán biển đỏ chống wishcycling & mã QR; tập huấn CTV & quầy nước; truyền thông Fanpage/Zalo.</div></div>
+          <div class="tl-item"><div class="tl-week">Tuần 3–6</div><div><strong>Vận hành & Kiểm mẫu:</strong> Thu gom túi ni lông, ly PP sạch tích điểm QR theo cái; áp dụng “Không mặc định ống hút, muỗng”; kiểm tra tỷ lệ tạp chất cuối tuần (&lt;10%).</div></div>
+          <div class="tl-item"><div class="tl-week">Tuần 7</div><div><strong>Chuyển giao & Workshop:</strong> Ép gọn, chốt khối lượng và bàn giao ≥02 lô nhựa sạch cho đối tác Upcycling; tổ chức mini-workshop 45 phút.</div></div>
+          <div class="tl-item"><div class="tl-week">Tuần 8</div><div><strong>Trưng bày & Đề xuất nhân rộng:</strong> Trưng bày sản phẩm mẫu tái chế tại sảnh; khảo sát hài lòng sinh viên & chủ quầy; lập báo cáo gửi Nhà trường.</div></div>
+        </div>
+      </div>
+
+      <!-- Dự toán & Pháp lý -->
+      <div class="grid g-2" style="margin-bottom:20px;">
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:10px;">💰 Dự toán kinh phí 8 tuần (Bảng 3.5)</h3>
+          <div class="table-wrap">
+            <table style="min-width:100%;">
+              <thead><tr><th>Hạng mục</th><th>SL</th><th>Thành tiền</th></tr></thead>
+              <tbody>
+                <tr><td>Khung trạm 2 ngăn kèm khay lưới</td><td>02 bộ</td><td>900.000đ</td></tr>
+                <tr><td>In bảng đỏ chống wishcycling & QR</td><td>02 bộ</td><td>500.000đ</td></tr>
+                <tr><td>Vật tư lưu kho khô (bao dứa, kẹp)</td><td>01 gói</td><td>400.000đ</td></tr>
+                <tr><td>Vận chuyển lô nhựa đến xưởng</td><td>02 chuyến</td><td>500.000đ</td></tr>
+                <tr><td>Vật phẩm đối ứng mẫu & workshop</td><td>01 gói</td><td>700.000đ</td></tr>
+                <tr><td>Bộ công cụ số Serverless</td><td>01 hệ thống</td><td><strong>0đ</strong></td></tr>
+                <tr style="background:var(--green-50);font-weight:800;"><td>TỔNG CỘNG</td><td>—</td><td style="color:var(--green-900);">3.000.000 VNĐ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:10px;">⚖️ Khung pháp lý cập nhật đến 12/2026</h3>
+          <ul style="list-style:none;display:grid;gap:10px;font-size:13px;">
+            <li><span class="badge badge-hutech">Luật 72/2020/QH14</span> Sửa đổi bởi Luật 146/2025 & 46/2026: Đ.54, 55, 73, 142 (phân loại nguồn, EPR, kinh tế tuần hoàn).</li>
+            <li><span class="badge badge-green">NĐ 08/2022/NĐ-CP</span> Sửa đổi bởi NĐ 05/2025 & 48/2026: Cấm túi khó phân hủy &lt;50×50cm, &lt;50µm từ 01/01/2026; dừng SUPs sau 31/12/2030.</li>
+            <li><span class="badge badge-amber">NĐ 110/2026/NĐ-CP</span> EPR hiệu lực 25/05/2026: Tái chế bắt buộc / đóng quỹ EPR (miễn DN doanh thu &lt;30 tỷ/năm).</li>
+            <li><span class="badge badge-red">NQ 139/2026/NQ-HĐND</span> TP.HCM (hiệu lực 01/01/2027): Ngừng SUPs công sở 2028; cấm phát miễn phí SUPs chợ, quán ăn 2029.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kiến trúc 4 tầng -->
+      <div class="card">
+        <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:12px;">🧩 Kiến trúc kỹ thuật 4 tầng (Serverless 0 VNĐ — SV năm 2 CNTT)</h3>
+        <div class="grid g-4">
+          <div style="background:var(--green-50);padding:12px;border-radius:12px;border:1px solid var(--border);font-size:12.5px;">
+            <strong>1. Người dùng</strong><br/>SV/GV, CTV trực trạm & Chủ quầy quét QR bằng camera điện thoại.
+          </div>
+          <div style="background:var(--green-50);padding:12px;border-radius:12px;border:1px solid var(--border);font-size:12.5px;">
+            <strong>2. Web tĩnh</strong><br/>HTML5/CSS3/JS thuần (GitHub Pages / Vercel — 0đ), Leaflet.js bản đồ.
+          </div>
+          <div style="background:var(--amber-bg);padding:12px;border-radius:12px;border:1px solid #fde68a;font-size:12.5px;">
+            <strong>3. Xử lý & CSDL</strong><br/>Google Forms + Apps Script (PIN 4 số, limit lượt) + Google Sheets.
+          </div>
+          <div style="background:var(--hutech-bg);padding:12px;border-radius:12px;border:1px solid #bfdbfe;font-size:12.5px;">
+            <strong>4. Phân tích & Đầu ra</strong><br/>Looker Studio Live Dashboard + Bàn giao lô khô Limloop / Plastic People.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div style="font-size:18px;font-weight:800;color:#fff;margin-bottom:4px;">HUTECH UPCYCLE HUB</div>
+        <div style="font-size:13px;color:#86efac;font-weight:700;margin-bottom:10px;">“Hành động hôm nay – Vì một đại dương xanh, một tương lai bền vững!”</div>
+        <p style="font-size:12.5px;line-height:1.6;">
+          <strong>Nhóm 01 – Lớp 25DTHC3</strong> • Ngành Công nghệ thông tin • Trường Đại học Công nghệ TP.HCM (HUTECH) • HK1B 2026–2027<br/>
+          <strong>GVHD:</strong> ThS. Võ Thị Thu Hương<br/>
+          <strong>Thành viên tích cực:</strong> Huỳnh Thị Kim Chi • Võ Quốc Thành Đạt • Trần Phạm Minh Khoa • Ngô Hồng Lĩnh • Lê Nguyên Vũ • Lê Đình Hồng Tuấn
+        </p>
+      </div>
+      <div style="font-size:11.5px;color:#a7f3d0;line-height:1.55;">
+        <strong style="color:#fff;">Nguồn trích dẫn chính (APA 7):</strong><br/>
+        Bộ NN&MT (2025, 2026); Cakanlar et al. (2025); Chính phủ (2022, 2025, 2026a, 2026b); Government of Japan (2022); He et al. (2023); HĐND TP.HCM (2026); Ministry of Environment, Korea (2022); Phạm & Đinh (2022); Quốc hội (2020, 2025, 2026); UNEP (2018, 2023, 2025); World Bank (2021, 2022).
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MOBILE BOTTOM NAV ===== -->
+  <nav class="bottom-nav" aria-label="Điều hướng di động">
+    <button class="bnav-btn active" data-tab="home" onclick="navigate('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Tổng quan</span>
+    </button>
+    <button class="bnav-btn" data-tab="calculator" onclick="navigate('calculator')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+      <span>Dấu chân</span>
+    </button>
+    <button class="bnav-btn" data-tab="checkin" onclick="navigate('checkin')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7"/></svg>
+      <span>Check-in</span>
+    </button>
+    <button class="bnav-btn" data-tab="map" onclick="navigate('map')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Bản đồ</span>
+    </button>
+    <button class="bnav-btn" data-tab="dashboard" onclick="navigate('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="bnav-btn" data-tab="plan" onclick="navigate('plan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Lộ trình</span>
+    </button>
+  </nav>
+
+  <!-- ===== QR QUICK MODAL ===== -->
+  <div id="qrModal" class="modal-backdrop" onclick="if(event.target===this) closeQrModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeQrModal()">×</button>
+      <h3 style="font-size:18px;font-weight:800;color:var(--green-900);margin-bottom:4px;">Mã QR Truy cập Nhanh</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Quét bằng camera điện thoại để mở trực tiếp HUTECH Upcycle Hub.</p>
+      <div class="qr-preview-box" style="margin-bottom:14px;">
+        <canvas id="modalQrCanvas" width="220" height="220"></canvas>
+        <div style="font-size:12px;font-weight:700;color:var(--green-900);">“MÁY KHÔNG NHẬN, TỤI MÌNH NHẬN!”</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button class="btn btn-primary btn-sm" onclick="downloadQrPng('modalQrCanvas')">⬇ Tải PNG</button>
+        <button class="btn btn-light btn-sm" onclick="copyQrUrl()">📋 Sao chép link</button>
+        <button class="btn btn-hutech btn-sm" onclick="closeQrModal(); navigate('qr');">Tùy chỉnh & In</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRINT DECAL AREA ===== -->
+  <div id="printArea" style="display:none;text-align:center;">
+    <div style="border:6px solid #14532d;border-radius:24px;padding:30px;max-width:460px;">
+      <div style="font-size:13px;font-weight:800;color:#166534;letter-spacing:1px;">HUTECH • NHÓM 01 – LỚP 25DTHC3</div>
+      <h1 style="font-size:32px;font-weight:800;color:#14532d;margin:6px 0;">HUTECH UPCYCLE HUB</h1>
+      <div style="font-size:16px;font-weight:800;color:#16a34a;margin-bottom:16px;">Quét QR 15 giây — Nộp nhựa sạch tích điểm!</div>
+      <canvas id="printQrCanvas" width="240" height="240" style="margin:0 auto 14px;border:2px solid #d5e4d9;border-radius:12px;"></canvas>
+      <div style="background:#fef2f2;border:2px solid #dc2626;border-radius:12px;padding:12px;color:#991b1b;font-size:13px;font-weight:700;">
+        ⚠️ ĐỪNG BỎ NHẦM: Ly còn đá/nước, hộp dính dầu mỡ, khăn giấy & thức ăn thừa!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. PURE JS QR CODE GENERATOR (ISO/IEC 18004, Byte Mode, ECC L/M)
+       Hoạt động 100% offline, tạo mã QR quét thật bằng camera điện thoại
+       ===================================================================== */
+    const QRGen = (function () {
+      const EXP = new Array(512), LOG = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        EXP[i] = x; EXP[i + 255] = x; LOG[x] = i;
+        x = (x << 1) ^ (x & 0x80 ? 0x11d : 0);
+      }
+      const gfMul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
+      const rsGenPoly = (deg) => {
+        let p = [1];
+        for (let i = 0; i < deg; i++) {
+          const n = new Array(p.length + 1).fill(0);
+          for (let j = 0; j < p.length; j++) {
+            n[j] ^= p[j];
+            n[j + 1] ^= gfMul(p[j], EXP[i]);
+          }
+          p = n;
+        }
+        return p;
+      };
+      const rsEncode = (data, ecLen) => {
+        const gen = rsGenPoly(ecLen);
+        const msg = data.concat(new Array(ecLen).fill(0));
+        for (let i = 0; i < data.length; i++) {
+          const c = msg[i];
+          if (c) for (let j = 0; j < gen.length; j++) msg[i + j] ^= gfMul(gen[j], c);
+        }
+        return msg.slice(data.length);
+      };
+
+      // [version, dataCodewords, ecPerBlock, numBlocks] for ECC Level L
+      const VER_INFO = [
+        null,
+        [1, 19, 7, 1],
+        [2, 34, 10, 1],
+        [3, 55, 15, 1],
+        [4, 80, 20, 1],
+        [5, 108, 26, 1],
+        [6, 136, 18, 2],
+        [7, 156, 20, 2],
+        [8, 194, 24, 2],
+        [9, 232, 30, 2],
+        [10, 274, 18, 4]
+      ];
+      const ALIGN = [
+        null, [], [6,18], [6,22], [6,26], [6,30], [6,34],
+        [6,22,38], [6,24,42], [6,26,46], [6,28,50]
+      ];
+      // Format info for ECC L (01) + mask 0..7 (already XOR'd with 0x5412)
+      const FMT = [0x77c4, 0x72f3, 0x7daa, 0x789d, 0x662f, 0x6318, 0x6c41, 0x6976];
+
+      function toUTF8Bytes(str) {
+        const bytes = [];
+        for (let i = 0; i < str.length; i++) {
+          let c = str.charCodeAt(i);
+          if (c < 128) bytes.push(c);
+          else if (c < 2048) bytes.push(192 | (c >> 6), 128 | (c & 63));
+          else bytes.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+        }
+        return bytes;
+      }
+
+      function makeMatrix(text) {
+        const bytes = toUTF8Bytes(text || "https://hutech-upcycle-hub.demo");
+        let ver = 1;
+        while (ver <= 10) {
+          const cap = VER_INFO[ver][1] - (ver <= 9 ? 2 : 3);
+          if (bytes.length <= cap) break;
+          ver++;
+        }
+        if (ver > 10) { ver = 10; bytes.length = VER_INFO[10][1] - 3; }
+
+        const [, dataCW, ecLen, blocks] = VER_INFO[ver];
+        const bits = [];
+        const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+        pushBits(0b0100, 4); // Byte mode
+        pushBits(bytes.length, ver <= 9 ? 8 : 16);
+        for (const b of bytes) pushBits(b, 8);
+        const totalBits = dataCW * 8;
+        pushBits(0, Math.min(4, totalBits - bits.length));
+        while (bits.length % 8 !== 0) bits.push(0);
+        const data = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let v = 0;
+          for (let j = 0; j < 8; j++) v = (v << 1) | bits[i + j];
+          data.push(v);
+        }
+        const pads = [0xec, 0x11];
+        let pi = 0;
+        while (data.length < dataCW) { data.push(pads[pi % 2]); pi++; }
+
+        // Split blocks + RS ECC
+        const bSize = Math.floor(dataCW / blocks);
+        const extra = dataCW % blocks;
+        const dBlocks = [], eBlocks = [];
+        let off = 0;
+        for (let b = 0; b < blocks; b++) {
+          const len = bSize + (b >= blocks - extra ? 1 : 0);
+          const db = data.slice(off, off + len);
+          off += len;
+          dBlocks.push(db);
+          eBlocks.push(rsEncode(db, ecLen));
+        }
+        const final = [];
+        const maxD = Math.max(...dBlocks.map(a => a.length));
+        for (let i = 0; i < maxD; i++) for (const b of dBlocks) if (i < b.length) final.push(b[i]);
+        for (let i = 0; i < ecLen; i++) for (const b of eBlocks) final.push(b[i]);
+
+        const size = ver * 4 + 17;
+        const m = Array.from({ length: size }, () => new Array(size).fill(null));
+        const setFinder = (r, c) => {
+          for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+            const rr = r + dr, cc = c + dc;
+            if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const onBorder = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+            const inCenter = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+            m[rr][cc] = inOuter && (onBorder || inCenter) ? 1 : 0;
+          }
+        };
+        setFinder(0, 0); setFinder(0, size - 7); setFinder(size - 7, 0);
+
+        const al = ALIGN[ver];
+        for (const r of al) for (const c of al) {
+          if (m[r][c] !== null) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) {
+            m[r + dr][c + dc] = Math.max(Math.abs(dr), Math.abs(dc)) === 1 ? 0 : 1;
+          }
+        }
+        for (let i = 8; i < size - 8; i++) {
+          if (m[6][i] === null) m[6][i] = i % 2 === 0 ? 1 : 0;
+          if (m[i][6] === null) m[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+        m[size - 8][8] = 1; // dark module
+
+        // Reserve format areas
+        const resFmt = () => {
+          for (let i = 0; i <= 8; i++) {
+            if (m[8][i] === null) m[8][i] = 0;
+            if (m[i][8] === null) m[i][8] = 0;
+          }
+          for (let i = 0; i < 8; i++) {
+            if (m[8][size - 1 - i] === null) m[8][size - 1 - i] = 0;
+            if (m[size - 1 - i][8] === null) m[size - 1 - i][8] = 0;
+          }
+        };
+        resFmt();
+
+        // Data placement
+        let bitIdx = 0;
+        const totalDataBits = final.length * 8;
+        let up = true;
+        for (let c = size - 1; c > 0; c -= 2) {
+          if (c === 6) c--;
+          for (let i = 0; i < size; i++) {
+            const r = up ? size - 1 - i : i;
+            for (let dx = 0; dx < 2; dx++) {
+              const cc = c - dx;
+              if (m[r][cc] === null) {
+                let bit = 0;
+                if (bitIdx < totalDataBits) {
+                  bit = (final[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+                  bitIdx++;
+                }
+                // Mask 0: (r + cc) % 2 === 0
+                if ((r + cc) % 2 === 0) bit ^= 1;
+                m[r][cc] = bit;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        // Write Format info for mask 0
+        const f = FMT[0];
+        const fBit = (i) => (f >> i) & 1;
+        for (let i = 0; i <= 5; i++) m[8][i] = fBit(14 - i);
+        m[8][7] = fBit(8); m[8][8] = fBit(7); m[7][8] = fBit(6);
+        for (let i = 0; i < 6; i++) m[5 - i][8] = fBit(5 - i);
+        for (let i = 0; i < 8; i++) m[8][size - 1 - i] = fBit(i);
+        for (let i = 0; i < 7; i++) m[size - 1 - i][8] = fBit(14 - i);
+        return m;
+      }
+
+      function drawToCanvas(canvas, text, sizePx = 240) {
+        if (!canvas) return;
+        const mat = makeMatrix(text);
+        const n = mat.length;
+        const quiet = 4;
+        const total = n + quiet * 2;
+        const scale = Math.floor(sizePx / total) || 4;
+        canvas.width = total * scale;
+        canvas.height = total * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#14532d";
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c]) {
+              ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+            }
+          }
+        }
+      }
+      return { drawToCanvas };
+    })();
+
+    /* =====================================================================
+       2. STATE & LOCALSTORAGE
+       ===================================================================== */
+    const STORAGE_KEY = "hutech_upcycle_hub_v1";
+    const BASELINE_STRAWS = 92; // Giả lập Tuần 1: 92 ống hút/muỗng per 100 đơn
+    const DEFAULT_STATE = {
+      pin: "4829",
+      blockedCount: 4,
+      walletPoints: 12,
+      baseBags: 860,
+      baseCups: 560,
+      weekly: [
+        { label: "Tuần 3", val: 185 },
+        { label: "Tuần 4", val: 240 },
+        { label: "Tuần 5", val: 295 },
+        { label: "Tuần 6", val: 330 },
+        { label: "Tuần 7", val: 370 }
+      ],
+      strawReductionPct: 26.5,
+      logs: [
+        { time: "30/12 09:15", mssv: "25800601122", bags: 3, cups: 2, status: "Hợp lệ" },
+        { time: "30/12 08:40", mssv: "25800601203", bags: 2, cups: 1, status: "Hợp lệ" },
+        { time: "29/12 15:20", mssv: "25800601208", bags: 4, cups: 0, status: "Hợp lệ" },
+        { time: "29/12 13:05", mssv: "25800600753", bags: 1, cups: 2, status: "Hợp lệ" }
+      ]
+    };
+
+    let state = loadState();
+    let currentPhotoData = null;
+    let currentFloor = "T0";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        return Object.assign(structuredClone(DEFAULT_STATE), JSON.parse(raw));
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    /* =====================================================================
+       3. NAVIGATION (SPA + HASH URL)
+       ===================================================================== */
+    const TAB_IDS = ["home", "calculator", "checkin", "map", "dashboard", "plan"];
+    function navigate(tab) {
+      let target = tab === "qr" ? "plan" : tab;
+      if (!TAB_IDS.includes(target)) target = "home";
+
+      document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+      document.getElementById("sec-" + target).classList.add("active");
+
+      document.querySelectorAll(".nav-link, .bnav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === target);
+      });
+      if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+      if (tab === "qr") {
+        setTimeout(() => document.getElementById("qrAnchor").scrollIntoView({ behavior: "smooth" }), 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      if (target === "dashboard") renderDashboard();
+      if (target === "map") renderMap();
+      if (target === "plan") renderMainQr();
+    }
+
+    function showToast(msg, isErr = false) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast" + (isErr ? " error" : "");
+      el.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 3400);
+    }
+
+    /* =====================================================================
+       4. CALCULATOR & QUICK SORT
+       ===================================================================== */
+    function stepSlider(id, delta) {
+      const el = document.getElementById(id);
+      el.value = Math.max(+el.min, Math.min(+el.max, +el.value + delta));
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const cups = +document.getElementById("sCup").value;
+      const bags = +document.getElementById("sBag").value;
+      const straws = +document.getElementById("sStraw").value;
+      const boxes = +document.getElementById("sBox").value;
+
+      document.getElementById("vCup").textContent = cups + " ly";
+      document.getElementById("vBag").textContent = bags + " túi";
+      document.getElementById("vStraw").textContent = straws + " cái";
+      document.getElementById("vBox").textContent = boxes + " hộp";
+
+      const itemsYear = (cups + bags + straws + boxes) * 52;
+      const kgYear = ((cups * 12 + bags * 5 + straws * 2 + boxes * 10) * 52) / 1000;
+      const saveMonth = Math.min(220000, Math.max(40000, Math.round((cups * 18000 + boxes * 4000 + bags * 1000) / 1000) * 1000));
+
+      document.getElementById("resItems").textContent = itemsYear.toLocaleString("vi-VN") + " món";
+      document.getElementById("resKg").textContent = kgYear.toFixed(1).replace(".", ",") + " kg/năm";
+      document.getElementById("resSave").textContent = "~" + saveMonth.toLocaleString("vi-VN") + " VNĐ / tháng";
+
+      const pct = Math.min(100, Math.round((itemsYear / 2000) * 100));
+      document.getElementById("resPct").textContent = pct + "%";
+      const bar = document.getElementById("resBar");
+      bar.style.width = pct + "%";
+      const badge = document.getElementById("calcBadge");
+      if (itemsYear < 600) {
+        badge.className = "badge badge-green"; badge.textContent = "Xanh ✓";
+        bar.style.background = "var(--green-600)";
+      } else if (itemsYear <= 1300) {
+        badge.className = "badge badge-amber"; badge.textContent = "Trung bình";
+        bar.style.background = "var(--amber)";
+      } else {
+        badge.className = "badge badge-red"; badge.textContent = "Cần cải thiện";
+        bar.style.background = "var(--red)";
+      }
+    }
+
+    const SORT_ITEMS = [
+      { label: "Ly trà sữa còn đá", type: "red", title: "CẤM BỎ NHẦM (Màu Đỏ)", desc: "Hãy đổ hết đá, trân châu và nước thừa tại bồn rửa, tráng sơ rồi để ráo trước khi bỏ vào khay lưới tầng trên." },
+      { label: "Túi ni lông gói hàng khô sạch", type: "green", title: "ĐƯỢC BỎ VÀO TRẠM (Màu Xanh)", desc: "Túi khô, sạch dầu mỡ là nguồn nhựa phi-PET lý tưởng để giao Limloop dệt túi tote & quai xách ly!" },
+      { label: "Túi đựng bánh mì dính bơ", type: "red", title: "CẤM BỎ NHẦM (Màu Đỏ)", desc: "Bao bì dính dầu mỡ/nước sốt sẽ làm bẩn cả lô nhựa sạch và gây mùi ẩm mốc khi lưu kho." },
+      { label: "Chai nước suối PET", type: "rvm", title: "BỎ SANG MÁY RVM SẴN CÓ", desc: "Chai PET và lon nhôm đã có chương trình thu gom & máy RVM tự động của trường. Trạm mình ưu tiên túi ni lông & ly PP!" },
+      { label: "Hộp xốp cơm sườn", type: "red", title: "CẤM BỎ NHẦM (Màu Đỏ)", desc: "Hộp xốp EPS dính dầu mỡ và thức ăn thừa không được tiếp nhận tại Trạm Nhựa Sạch. Hãy ưu tiên mang hộp cơm cá nhân." }
+    ];
+
+    function initSortChips() {
+      const wrap = document.getElementById("sortChips");
+      wrap.innerHTML = SORT_ITEMS.map((it, i) => `<button class="chip ${i===0?'active':''}" onclick="selectSortItem(${i}, this)">${it.label}</button>`).join("");
+      selectSortItem(0, wrap.firstChild);
+    }
+    function selectSortItem(idx, btn) {
+      document.querySelectorAll("#sortChips .chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const it = SORT_ITEMS[idx];
+      const box = document.getElementById("sortAnswer");
+      if (it.type === "green") {
+        box.style.background = "var(--green-50)"; box.style.borderColor = "var(--green-600)";
+        box.innerHTML = `<strong style="color:var(--green-900);">✅ ${it.title}:</strong> ${it.desc}`;
+      } else if (it.type === "rvm") {
+        box.style.background = "var(--hutech-bg)"; box.style.borderColor = "var(--hutech)";
+        box.innerHTML = `<strong style="color:var(--hutech);">🔄 ${it.title}:</strong> ${it.desc}`;
+      } else {
+        box.style.background = "var(--red-bg)"; box.style.borderColor = "var(--red)";
+        box.innerHTML = `<strong style="color:var(--red);">❌ ${it.title}:</strong> ${it.desc}`;
+      }
+    }
+
+    /* =====================================================================
+       5. CHECK-IN QR (ANTI-CHEAT 3 LỚP + WALLET + VENDOR)
+       ===================================================================== */
+    function switchCheckinTab(tab) {
+      document.getElementById("checkinTabA").style.display = tab === "A" ? "block" : "none";
+      document.getElementById("checkinTabB").style.display = tab === "B" ? "block" : "none";
+      document.getElementById("stBtnA").classList.toggle("active", tab === "A");
+      document.getElementById("stBtnB").classList.toggle("active", tab === "B");
+    }
+
+    function rotatePin() {
+      const next = String(Math.floor(1000 + Math.random() * 9000));
+      state.pin = next;
+      saveState();
+      document.getElementById("ctvPinDisplay").textContent = next;
+      showToast("Đã đổi mã PIN ca mới: " + next);
+    }
+
+    function previewPhoto(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentPhotoData = e.target.result;
+        document.getElementById("photoPreview").src = currentPhotoData;
+        document.getElementById("photoName").textContent = file.name;
+        document.getElementById("photoPreviewWrap").style.display = "flex";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function useDemoPhoto() {
+      // Tạo ảnh SVG mẫu nhỏ offline không cần internet
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='#14532d'/><text x='60' y='55' font-size='13' font-family='sans-serif' font-weight='bold' fill='#86efac' text-anchor='middle'>HUTECH</text><text x='60' y='75' font-size='11' font-family='sans-serif' fill='#ffffff' text-anchor='middle'>Ảnh trạm OK</text></svg>`;
+      currentPhotoData = "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+      document.getElementById("photoPreview").src = currentPhotoData;
+      document.getElementById("photoName").textContent = "img_tram_nhua_demo.jpg ✓";
+      document.getElementById("photoPreviewWrap").style.display = "flex";
+      showToast("Đã gắn ảnh mẫu xác thực tại miệng trạm!");
+    }
+
+    function submitCheckin(ev) {
+      ev.preventDefault();
+      const mssv = document.getElementById("inMssv").value.trim();
+      const pin = document.getElementById("inPin").value.trim();
+      const bags = +document.getElementById("inBags").value || 0;
+      const cups = +document.getElementById("inCups").value || 0;
+      const confirm = document.getElementById("inConfirm").checked;
+      const msg = document.getElementById("checkinMsg");
+
+      const block = (reason) => {
+        state.blockedCount++;
+        saveState();
+        msg.style.color = "var(--red)";
+        msg.textContent = "⛔ Bị chặn (Anti-cheat): " + reason;
+        showToast("Anti-cheat đã chặn lượt gửi!", true);
+      };
+
+      if (!/^\d{8,11}$/.test(mssv)) return block("MSSV phải gồm 8–11 chữ số.");
+      if (pin !== state.pin) return block("Sai mã PIN ca trực hiện tại (Lớp 1).");
+      const total = bags + cups;
+      if (total < 1 || total > 5) return block("Tổng số túi + ly phải từ 1 đến 5 cái/lượt (Lớp 2).");
+      if (!currentPhotoData) return block("Bắt buộc có ảnh chụp thực tế tại miệng trạm (Lớp 2).");
+      if (!confirm) return block("Vui lòng tích xác nhận đã tráng sạch và đặt lên khay lưới.");
+
+      // Giới hạn 2 lượt/ngày/MSSV (tính các lượt vừa gửi trong phiên)
+      const todayKey = new Date().toLocaleDateString("vi-VN").slice(0, 5);
+      const countToday = state.logs.filter(l => l.mssv === mssv && l.time.startsWith(todayKey) && l.isNew).length;
+      if (countToday >= 2) return block(`MSSV ${mssv} đã đạt giới hạn 2 lượt/ngày (Lớp 2).`);
+
+      const now = new Date();
+      const timeStr = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      state.logs.unshift({ time: timeStr, mssv, bags, cups, status: "Hợp lệ", isNew: true });
+      state.baseBags += bags;
+      state.baseCups += cups;
+      state.weekly[state.weekly.length - 1].val += total;
+      state.walletPoints += total;
+      saveState();
+
+      renderWallet();
+      msg.style.color = "var(--green-800)";
+      msg.textContent = `✅ Thành công! Đã cộng +${total} Điểm xanh (${bags} túi + ${cups} ly PP sạch) và cập nhật lên Live Dashboard.`;
+      showToast(`+${total} Điểm xanh đã vào ví của bạn!`);
+      document.getElementById("inPin").value = "";
+      document.getElementById("inConfirm").checked = false;
+    }
+
+    function renderWallet() {
+      const p = state.walletPoints;
+      document.getElementById("ctvPinDisplay").textContent = state.pin;
+      document.getElementById("walletPoints").textContent = p + " điểm";
+      document.getElementById("walletMeta").textContent = `Đã đóng góp ${p} cái nhựa phi-PET sạch`;
+      document.getElementById("rw1Txt").textContent = `${Math.min(p,15)}/15 điểm`;
+      document.getElementById("rw1Bar").style.width = Math.min(100, (p/15)*100) + "%";
+      document.getElementById("rw2Txt").textContent = `${Math.min(p,40)}/40 điểm`;
+      document.getElementById("rw2Bar").style.width = Math.min(100, (p/40)*100) + "%";
+      document.getElementById("rw3Txt").textContent = `${Math.min(p,50)}/50 điểm`;
+      document.getElementById("rw3Bar").style.width = Math.min(100, (p/50)*100) + "%";
+    }
+
+    function submitVendorLog(ev) {
+      ev.preventDefault();
+      const week = document.getElementById("vWeek").value;
+      const orders = +document.getElementById("vOrders").value;
+      const straws = +document.getElementById("vStraws").value;
+      const per100 = (straws / orders) * 100;
+      const redPct = ((BASELINE_STRAWS - per100) / BASELINE_STRAWS) * 100;
+      state.strawReductionPct = Math.round(redPct * 10) / 10;
+      saveState();
+      const ok = redPct >= 20;
+      document.getElementById("vendorResult").innerHTML = `
+        <div style="padding:14px;border-radius:12px;background:${ok?'var(--green-50)':'var(--amber-bg)'};border:1.5px solid ${ok?'var(--green-600)':'var(--amber)'};font-size:13.5px;">
+          <strong>${week}:</strong> Tỷ lệ <strong>${per100.toFixed(1)} ống hút-muỗng / 100 đơn</strong>
+          (${redPct >= 0 ? 'Giảm' : 'Tăng'} <strong>${Math.abs(redPct).toFixed(1)}%</strong> so với mức nền Tuần 1 là 92).<br/>
+          ${ok ? '✅ <strong>ĐẠT</strong> mục tiêu giảm 20%–30%!' : '⚠️ Chưa đạt mốc giảm 20%, hãy nhắc nhân viên cất ống hút sau quầy.'}
+        </div>`;
+      showToast("Đã cập nhật chỉ số giảm ống hút lên Dashboard!");
+    }
+
+    /* =====================================================================
+       6. MAP (SVG FLOOR PLAN)
+       ===================================================================== */
+    const MAP_COLORS = { hub: "#16a34a", water: "#0284c7", sink: "#0ea5e9", vendor: "#d97706", rvm: "#005bac" };
+    const MAP_LABELS = {
+      hub: "Trạm Nhựa Sạch 2 tầng",
+      water: "Máy lọc nước miễn phí",
+      sink: "Bồn rửa tráng ly",
+      vendor: "Quầy Mặc định Xanh",
+      rvm: "Điểm thu chai PET (RVM)"
+    };
+    const MAP_POINTS = [
+      { id:"p1", floor:"T0", type:"hub", name:"Trạm Nhựa Sạch #01 (Tầng trệt)", x:300, y:190, loc:"Cạnh sảnh thang máy Khu B", status:"Đang hoạt động", note:"Nhận: Túi ni lông sạch khô, Ly nhựa PP ráo. KHÔNG nhận ly còn đá/hộp dính mỡ.", dist:"Cách bồn rửa 12m" },
+      { id:"p2", floor:"T0", type:"vendor", name:"Quầy đồ uống Mặc định Xanh", x:120, y:125, loc:"Căng tin Tầng trệt", status:"Đang áp dụng nhãn", note:"“Không mặc định ống hút, muỗng – Cần thì cứ gọi!”", dist:"Cách Trạm #01 khoảng 18m" },
+      { id:"p3", floor:"T0", type:"sink", name:"Bồn rửa tráng ly (10 giây)", x:480, y:125, loc:"Cạnh khu vệ sinh Tầng trệt", status:"Sẵn sàng", note:"Đổ hết đá, tráng sơ nước rồi đặt lên khay lưới tầng trên tại Trạm #01.", dist:"Ngay cạnh Trạm #01" },
+      { id:"p4", floor:"T0", type:"rvm", name:"Máy RVM thu chai PET & lon nhôm", x:435, y:265, loc:"Không gian sinh hoạt SV", status:"Hoạt động", note:"Chỉ nhận chai PET rỗng nguyên nhãn & lon nhôm. Không nhận túi ni lông/ly PP.", dist:"—" },
+      { id:"p5", floor:"T2", type:"water", name:"Máy lọc nước miễn phí Tầng 2", x:240, y:190, loc:"Giữa hành lang Tầng 2", status:"Nước nóng / lạnh OK", note:"Khuyến khích mang bình cá nhân lấy nước, tiết kiệm 100.000–180.000đ/tháng.", dist:"—" },
+      { id:"p6", floor:"T2", type:"sink", name:"Bồn rửa tay Tầng 2", x:480, y:125, loc:"Đông hành lang Tầng 2", status:"Sẵn sàng", note:"Dùng để tráng sạch ly PP trước khi xuống nộp tại Trạm #01.", dist:"—" },
+      { id:"p7", floor:"T5", type:"hub", name:"Trạm Nhựa Sạch #02 (Tầng 5)", x:320, y:190, loc:"Cạnh máy lọc nước Tầng 5", status:"Đang hoạt động", note:"Nhận túi ni lông sạch khô & ly PP ráo. Có khay lưới hong khô tầng trên.", dist:"Cách bồn rửa 10m" },
+      { id:"p8", floor:"T5", type:"water", name:"Máy lọc nước miễn phí Tầng 5", x:180, y:190, loc:"Gần phòng học B5.02", status:"Đang hoạt động", note:"Điểm tiếp nước ưa thích của sinh viên CNTT.", dist:"Ngay cạnh Trạm #02" }
+    ];
+
+    function setFloor(floor, btn) {
+      currentFloor = floor;
+      document.querySelectorAll("#mapFloorBtns .chip").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const titles = { T0: "TẦNG TRỆT", T2: "TẦNG 2", T5: "TẦNG 5" };
+      document.getElementById("svgFloorTitle").textContent = `HÀNH LANG CHÍNH — ${titles[floor]} TÒA B`;
+      renderMap();
+    }
+
+    function renderMap() {
+      const filter = document.getElementById("mapFilter").value;
+      const pts = MAP_POINTS.filter(p => p.floor === currentFloor && (filter === "all" || p.type === filter));
+      const g = document.getElementById("mapMarkers");
+      g.innerHTML = pts.map(p => `
+        <g class="map-pin" onclick="selectPoint('${p.id}')">
+          <circle cx="${p.x}" cy="${p.y}" r="18" fill="${MAP_COLORS[p.type]}" opacity="0.18"/>
+          <circle cx="${p.x}" cy="${p.y}" r="11" fill="${MAP_COLORS[p.type]}" stroke="#fff" stroke-width="2.5"/>
+          <text x="${p.x}" y="${p.y + 4}" text-anchor="middle" fill="#fff" font-size="10" font-weight="800">${p.type==='hub'?'H':p.type==='water'?'W':p.type==='sink'?'S':p.type==='vendor'?'V':'R'}</text>
+        </g>`).join("");
+
+      const list = document.getElementById("mapList");
+      if (!pts.length) {
+        list.innerHTML = `<div class="card" style="font-size:13px;color:var(--muted);">Không có điểm nào khớp bộ lọc ở tầng này.</div>`;
+        return;
+      }
+      list.innerHTML = pts.map(p => `
+        <div class="point-item" onclick="selectPoint('${p.id}')">
+          <div class="point-dot" style="background:${MAP_COLORS[p.type]};"></div>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;">${p.name}</div>
+            <div style="font-size:12px;color:var(--muted);">${MAP_LABELS[p.type]} • ${p.loc}</div>
+          </div>
+        </div>`).join("");
+      selectPoint(pts[0].id);
+    }
+
+    function selectPoint(id) {
+      const p = MAP_POINTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("mapDetailCard").innerHTML = `
+        <span class="badge" style="background:${MAP_COLORS[p.type]}20;color:${MAP_COLORS[p.type]};margin-bottom:6px;">${MAP_LABELS[p.type]}</span>
+        <h3 style="font-size:16px;font-weight:800;color:var(--green-900);margin-bottom:4px;">${p.name}</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">📍 ${p.loc} • <strong>${p.status}</strong></p>
+        <p style="font-size:13px;margin-bottom:10px;">${p.note}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--muted);">Khoảng cách bồn rửa: <strong>${p.dist}</strong></span>
+          ${p.type==='hub' ? `<button class="btn btn-primary btn-sm" onclick="navigate('checkin')">Nộp nhựa tại trạm này →</button>` : ''}
+        </div>`;
+    }
+
+    /* =====================================================================
+       7. LIVE DASHBOARD
+       ===================================================================== */
+    function renderDashboard() {
+      const total = state.baseBags + state.baseCups;
+      document.getElementById("kpiTotal").textContent = total.toLocaleString("vi-VN") + " cái";
+      document.getElementById("kpiStraw").textContent = (state.strawReductionPct >= 0 ? "-" : "+") + Math.abs(state.strawReductionPct).toFixed(1).replace(".", ",") + "%";
+      document.getElementById("kpiStrawSub").textContent = state.strawReductionPct >= 20 ? "✓ Đạt mục tiêu (-20% đến -30%)" : "⚠️ Chưa đạt mốc -20%";
+      document.getElementById("blockedCount").textContent = String(state.blockedCount).padStart(2, "0") + " lượt";
+
+      // Bar Chart SVG
+      const maxVal = Math.max(...state.weekly.map(w => w.val), 400);
+      const bars = state.weekly.map((w, i) => {
+        const bw = 54, gap = 28, x = 40 + i * (bw + gap);
+        const h = Math.round((w.val / maxVal) * 145);
+        const y = 175 - h;
+        const color = i === state.weekly.length - 1 ? "#16a34a" : "#14532d";
+        return `<g>
+          <rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="8" fill="${color}"><title>${w.label}: ${w.val} cái</title></rect>
+          <text x="${x + bw/2}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="800" fill="#102317">${w.val}</text>
+          <text x="${x + bw/2}" y="196" text-anchor="middle" font-size="11.5" font-weight="600" fill="#4b6354">${w.label}</text>
+        </g>`;
+      }).join("");
+      document.getElementById("barChartWrap").innerHTML = `<svg viewBox="0 0 460 212" style="width:100%;height:auto;">
+        <line x1="20" y1="175" x2="440" y2="175" stroke="#d5e4d9" stroke-width="2"/>${bars}</svg>`;
+
+      // Ratio
+      const bagPct = Math.round((state.baseBags / total) * 100);
+      const cupPct = 100 - bagPct;
+      document.getElementById("ratioChartWrap").innerHTML = `
+        <div class="bar-row"><div class="bar-meta"><span>Túi ni lông sạch khô</span><span>${state.baseBags.toLocaleString("vi-VN")} cái (${bagPct}%)</span></div>
+          <div class="bar-track" style="height:12px;"><div class="bar-fill" style="width:${bagPct}%"></div></div></div>
+        <div class="bar-row"><div class="bar-meta"><span>Ly nhựa PP ráo nước</span><span>${state.baseCups.toLocaleString("vi-VN")} cái (${cupPct}%)</span></div>
+          <div class="bar-track" style="height:12px;"><div class="bar-fill" style="width:${cupPct}%;background:var(--hutech);"></div></div></div>`;
+
+      // Table
+      document.getElementById("checkinTableBody").innerHTML = state.logs.slice(0, 12).map(l => `
+        <tr>
+          <td>${l.time}</td><td><strong>${l.mssv}</strong></td>
+          <td>${l.bags}</td><td>${l.cups}</td><td><strong>${l.bags + l.cups}</strong></td>
+          <td style="color:var(--green-800);font-weight:700;">+${l.bags + l.cups}</td>
+          <td><span class="badge badge-green">${l.status}</span></td>
+        </tr>`).join("");
+    }
+
+    function exportCsv() {
+      const rows = [["Thoi gian","MSSV","Tui sach","Ly PP","Tong","Trang thai"]];
+      state.logs.forEach(l => rows.push([l.time, l.mssv, l.bags, l.cups, l.bags+l.cups, l.status]));
+      const csv = rows.map(r => r.join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv);
+      a.download = "hutech_upcycle_hub_dashboard.csv";
+      a.click();
+      showToast("Đã xuất file CSV!");
+    }
+
+    function resetDemoData() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderWallet();
+      renderDashboard();
+      showToast("Đã đặt lại dữ liệu mẫu thí điểm!");
+    }
+
+    /* =====================================================================
+       8. QR MODAL, DOWNLOAD & PRINT
+       ===================================================================== */
+    function getBaseUrl() {
+      return location.href.split("#")[0];
+    }
+    function renderMainQr() {
+      const input = document.getElementById("qrUrlInput");
+      if (!input.value) input.value = getBaseUrl() + "#home";
+      QRGen.drawToCanvas(document.getElementById("qrCanvas"), input.value, 240);
+      QRGen.drawToCanvas(document.getElementById("printQrCanvas"), input.value, 240);
+      document.getElementById("qrUrlLabel").textContent = input.value;
+    }
+    function setQrTarget(hash) {
+      document.getElementById("qrUrlInput").value = getBaseUrl() + hash;
+      renderMainQr();
+    }
+    function openQrModal() {
+      const url = location.href;
+      QRGen.drawToCanvas(document.getElementById("modalQrCanvas"), url, 220);
+      document.getElementById("qrModal").classList.add("open");
+    }
+    function closeQrModal() {
+      document.getElementById("qrModal").classList.remove("open");
+    }
+    function downloadQrPng(canvasId) {
+      const c = document.getElementById(canvasId);
+      const a = document.createElement("a");
+      a.download = "QR_HUTECH_Upcycle_Hub.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      showToast("Đã tải ảnh mã QR (PNG)!");
+    }
+    function copyQrUrl() {
+      const val = document.getElementById("qrUrlInput").value || location.href;
+      const ta = document.createElement("textarea");
+      ta.value = val;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("Đã sao chép đường dẫn!");
+    }
+    function printDecal() {
+      renderMainQr();
+      window.print();
+    }
+
+    /* =====================================================================
+       9. INIT
+       ===================================================================== */
+    window.addEventListener("DOMContentLoaded", () => {
+      updateCalc();
+      initSortChips();
+      renderWallet();
+      renderDashboard();
+      renderMap();
+      renderMainQr();
+      const h = (location.hash || "#home").replace("#", "");
+      if (h) navigate(h);
+    });
+  </script>
+</body>
+</html>
